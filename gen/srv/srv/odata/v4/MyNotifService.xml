@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="4.0" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+  <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Common.xml">
+    <edmx:Include Alias="Common" Namespace="com.sap.vocabularies.Common.v1"/>
+  </edmx:Reference>
+  <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Core.V1.xml">
+    <edmx:Include Alias="Core" Namespace="Org.OData.Core.V1"/>
+  </edmx:Reference>
+  <edmx:DataServices>
+    <Schema Namespace="MyNotifService" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+      <Annotation Term="Core.Links">
+        <Collection>
+          <Record>
+            <PropertyValue Property="rel" String="author"/>
+            <PropertyValue Property="href" String="https://cap.cloud.sap"/>
+          </Record>
+        </Collection>
+      </Annotation>
+      <EntityContainer Name="EntityContainer">
+        <FunctionImport Name="createNotificationType" Function="MyNotifService.createNotificationType"/>
+        <FunctionImport Name="sendNotificationwithplugin" Function="MyNotifService.sendNotificationwithplugin"/>
+        <ActionImport Name="ExecuteAction" Action="MyNotifService.ExecuteAction"/>
+      </EntityContainer>
+      <ComplexType Name="return_MyNotifService_ExecuteAction">
+        <Property Name="Success" Type="Edm.Boolean"/>
+        <Property Name="message" Type="Edm.String"/>
+      </ComplexType>
+      <Function Name="createNotificationType" IsBound="false" IsComposable="false">
+        <ReturnType Type="Edm.String"/>
+      </Function>
+      <Function Name="sendNotificationwithplugin" IsBound="false" IsComposable="false">
+        <ReturnType Type="Edm.String"/>
+      </Function>
+      <Action Name="ExecuteAction" IsBound="false">
+        <Parameter Name="ActionId" Type="Edm.String"/>
+        <Parameter Name="NotificationId" Type="Edm.String"/>
+        <Parameter Name="RecipientId" Type="Edm.String"/>
+        <ReturnType Type="MyNotifService.return_MyNotifService_ExecuteAction"/>
+      </Action>
+    </Schema>
+  </edmx:DataServices>
+</edmx:Edmx>

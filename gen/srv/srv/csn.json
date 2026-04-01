@@ -1,0 +1,98 @@
+{
+  "definitions": {
+    "MyNotifService": {
+      "@source": "srv/service.cds",
+      "kind": "service"
+    },
+    "MyNotifService.createNotificationType": {
+      "kind": "function",
+      "returns": {
+        "type": "cds.String"
+      }
+    },
+    "MyNotifService.sendNotificationwithplugin": {
+      "kind": "function",
+      "returns": {
+        "type": "cds.String"
+      }
+    },
+    "MyNotifService.ExecuteAction": {
+      "kind": "action",
+      "params": {
+        "ActionId": {
+          "type": "cds.String"
+        },
+        "NotificationId": {
+          "type": "cds.String"
+        },
+        "RecipientId": {
+          "type": "cds.String"
+        }
+      },
+      "returns": {
+        "elements": {
+          "Success": {
+            "type": "cds.Boolean"
+          },
+          "message": {
+            "type": "cds.String"
+          }
+        }
+      }
+    },
+    "cds.outbox.Messages": {
+      "kind": "entity",
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "timestamp": {
+          "type": "cds.Timestamp"
+        },
+        "target": {
+          "type": "cds.String"
+        },
+        "msg": {
+          "type": "cds.LargeString"
+        },
+        "attempts": {
+          "type": "cds.Integer",
+          "default": {
+            "val": 0
+          }
+        },
+        "partition": {
+          "type": "cds.Integer",
+          "default": {
+            "val": 0
+          }
+        },
+        "lastError": {
+          "type": "cds.LargeString"
+        },
+        "lastAttemptTimestamp": {
+          "type": "cds.Timestamp"
+        },
+        "status": {
+          "type": "cds.String",
+          "length": 23
+        },
+        "task": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "appid": {
+          "type": "cds.String",
+          "length": 255
+        }
+      }
+    }
+  },
+  "meta": {
+    "creator": "CDS Compiler v6.8.0",
+    "compilerCsnFlavor": "inferred",
+    "flavor": "inferred"
+  },
+  "$version": "2.0"
+}

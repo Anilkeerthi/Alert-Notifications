@@ -1,0 +1,56 @@
+{
+  "name": "AlertNotifications",
+  "version": "1.0.0",
+  "dependencies": {
+    "@cap-js/hana": "^2",
+    "@cap-js/notifications": "^0.3.0",
+    "@sap/cds": "^9",
+    "@sap/xssec": "^4"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^2",
+    "@sap/cds-dk": "^9"
+  },
+  "scripts": {
+    "start": "cds-serve"
+  },
+  "private": true,
+  "cds": {
+    "requires": {
+      "destinations": {
+        "kind": "destinations"
+      },
+      "notifications": {
+        "[development]": {
+          "kind": "notify-to-console"
+        },
+        "[hybrid]": {
+          "destination": "Notification_Destination",
+          "kind": "notify-to-rest"
+        },
+        "[production]": {
+          "destination": "Notification_Destination",
+          "kind": "notify-to-rest"
+        },
+        "prefix": "",
+        "types": "notification-types.json",
+        "outbox": true
+      },
+      "kinds": {
+        "notify-to-console": {
+          "impl": "@cap-js/notifications/srv/notifyToConsole"
+        },
+        "notify-to-rest": {
+          "impl": "@cap-js/notifications/srv/notifyToRest"
+        }
+      },
+      "[development]": {
+        "kind": "sqlite"
+      },
+      "[production]": {
+        "kind": "hana"
+      },
+      "auth": "mocked"
+    }
+  }
+}

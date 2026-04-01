@@ -1,0 +1,17 @@
+[
+    {
+        "NotificationTypeKey": "AlertNotifications/NewApp",
+        "NotificationTypeVersion": "0.2",
+        "Templates": [
+            {
+                "Language": "en",
+                "TemplatePublic": "A new leave request needs ur attention!",
+                "TemplateSensitive": "Leave Request by {{requester_email}} from {{from}} to {{to}}",
+                "TemplateGrouped": "You have {{_group_count}} leave request(s) for approval",
+                "TemplateLanguage": "Mustache",
+                "Subtitle": "Actions Leave Request",
+                "Description": "Leave Request notification"
+            }
+        ]
+    }
+]
